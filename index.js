@@ -21,7 +21,7 @@
 
 /* ============================================================
  * Z19 全设施 UI 运行时  v1.0
- * 配合「Z19_全设施_一键导入.json」使用（22 个设施）
+ * 配合「Z19_全设施_一键导入.json」使用（24 个设施）
  *
  * 为什么需要它：SillyTavern 的消息渲染链是
  *   正则 -> Markdown -> DOMPurify.sanitize
@@ -206,11 +206,13 @@
   function inputFor(kind, root) {
     if (kind === 'ph') return byId(root, 'ph-search-input');
     if (kind === 'xhs') return byId(root, 'xhs-search-input');
+    if (kind === 'zp') return byId(root, 'q');
     return byId(root, 'q') || root.querySelector('input[type="text"]:not([readonly])');
   }
   function searchCmd(kind, v) {
     if (kind === 'ph') return '在Pornhub搜索' + (v || '热门内容');
     if (kind === 'xhs') return '（在小黄书搜索' + (v || '热门') + '）';
+    if (kind === 'zp') return '（在拼肉肉搜索' + (v || '热门') + '）';
     return '（搜索' + (v || '热门') + '）';
   }
   function doSearch(kind, root) {
@@ -407,6 +409,7 @@
     // 3) 搜索 / 弹幕 / 指令（写输入框）
     if ((el = t.closest('[data-ph-search]'))) { ev.preventDefault(); doSearch('ph', root); return; }
     if ((el = t.closest('[data-xhs-search]'))) { ev.preventDefault(); doSearch('xhs', root); return; }
+    if ((el = t.closest('[data-zp-search]'))) { ev.preventDefault(); doSearch('zp', root); return; }
     if ((el = t.closest('[data-search]'))) { ev.preventDefault(); doSearch('generic', root); return; }
     if ((el = t.closest('[data-send-dm]'))) {
       ev.preventDefault();
@@ -435,8 +438,8 @@
     if (t.tagName !== 'INPUT' || t.type === 'radio' || t.type === 'checkbox') return;
     var root = scopeOf(t);
     var id = t.id || '';
-    var kind = id.indexOf('ph-search') >= 0 ? 'ph' : (id.indexOf('xhs') >= 0 ? 'xhs' : 'generic');
-    var attr = kind === 'ph' ? 'data-ph-search' : (kind === 'xhs' ? 'data-xhs-search' : 'data-search');
+    var kind = id.indexOf('ph-search') >= 0 ? 'ph' : (id.indexOf('xhs') >= 0 ? 'xhs' : (root.querySelector('[data-zp-search]') ? 'zp' : 'generic'));
+    var attr = kind === 'ph' ? 'data-ph-search' : (kind === 'xhs' ? 'data-xhs-search' : (kind === 'zp' ? 'data-zp-search' : 'data-search'));
     if (!root.querySelector('[' + attr + ']')) return;
     ev.preventDefault();
     doSearch(kind, root);
