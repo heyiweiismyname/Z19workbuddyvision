@@ -1,0 +1,9 @@
+/* Z19 UI Runtime - 全局样式
+   只作用于运行时自建元素，用属性选择器，避免受 ST 的 class custom- 改写影响 */
+[data-z19-toast] {
+    animation: z19-toast-in .18s ease-out;
+}
+@keyframes z19-toast-in {
+    from { opacity: 0; transform: translate(-50%, -8px); }
+    to   { opacity: 1; transform: translate(-50%, 0); }
+}

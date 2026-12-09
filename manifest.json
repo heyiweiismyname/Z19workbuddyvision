@@ -1,0 +1,16 @@
+{
+    "display_name": "Z19 UI Runtime (全设施)",
+    "loading_order": 100,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "Z19",
+    "version": "2.0.0",
+    "homePage": "https://github.com/heyiweiismyname/Z19workbuddyvision",
+    "hooks": {
+        "activate": "init",
+        "enable": "onEnable",
+        "disable": "onDisable"
+    }
+}
